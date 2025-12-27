@@ -12,10 +12,18 @@
     <script>
         const vcardData = `BEGIN:VCARD
 VERSION:3.0
-FN:福留 伸一
-ORG:株式会社シンコーアドヴァンス
-TEL;TYPE=CELL:09023830045
-EMAIL:nobu@shinko-print.co.jp
+PRODID:-//Apple Inc.//iPhone OS 26.2//EN
+N:福留;伸一;;;
+FN:伸一 福留
+X-PHONETIC-FIRST-NAME:ノブカズ
+X-PHONETIC-LAST-NAME:フクトメ
+ORG:株式会社シンコーアドヴァンス;
+EMAIL;type=INTERNET;type=WORK;type=pref:nobu@shinko-print.co.jp
+TEL;type=WORK;type=VOICE;type=pref:0745 55 4800
+TEL;type=WORK;type=VOICE:0745 73 2525
+TEL;type=CELL;type=VOICE:090 2383 0045
+item1.URL;type=pref:https://www.shinko-advance.com
+item1.X-ABLabel:_$!<HomePage>!$_
 END:VCARD`;
 
         function downloadVCard() {
