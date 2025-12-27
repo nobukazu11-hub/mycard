@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Card</title>
+</head>
+<body style="text-align: center; font-family: sans-serif; padding-top: 50px;">
+    <p>連絡先を読み込んでいます...</p>
+    <button id="btn" style="padding: 15px 30px; font-size: 18px; border-radius: 10px; border: none; background: #007AFF; color: white;">連絡先を保存する</button>
+
+    <script>
+        const vcardData = `BEGIN:VCARD
+VERSION:3.0
+FN:福留 伸一
+ORG:株式会社シンコーアドヴァンス
+TEL;TYPE=CELL:09023830045
+EMAIL:nobu@shinko-print.co.jp
+END:VCARD`;
+
+        function downloadVCard() {
+            const blob = new Blob([vcardData], { type: "text/vcard" });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.setAttribute("download", "contact.vcf");
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+
+        // 1. ページ読み込み時に自動実行（ブラウザによりブロックされる場合あり）
+        window.onload = downloadVCard;
+
+        // 2. ボタンを押した時にも実行（確実な方法）
+        document.getElementById('btn').onclick = downloadVCard;
+    </script>
+</body>
+</html>
